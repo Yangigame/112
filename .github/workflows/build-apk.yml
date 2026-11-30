@@ -13,7 +13,8 @@ jobs:
           pip install --break-system-packages "cython<3.0" buildozer
           buildozer init
           sed -i 's/title = My Application/title = Shaxmat/' buildozer.spec
-          buildozer android debug
+          sed -i 's/# android.accept_sdk_license = False/android.accept_sdk_license = True/' buildozer.spec
+          yes | buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
           name: shaxmat-apk
